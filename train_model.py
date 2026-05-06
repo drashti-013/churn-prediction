@@ -190,7 +190,7 @@ print("    Outlier Analysis Done!")
 
 print("\n[5] Correlation Analysis...")
 
-# Churn_num banavo - numerical correlation mate
+# Create Churn_num for numerical correlation
 temp_df = df.copy()
 temp_df['Churn_num'] = temp_df['Churn'].map(
     {'No': 0, 'Yes': 1}
@@ -214,7 +214,7 @@ plt.title('Feature Correlation Heatmap')
 plt.tight_layout()
 plt.show()
 
-# Churn sathe sorted correlation
+# Correlation with Churn sorted
 churn_corr = (
     numeric_df.corr()['Churn_num']
     .abs()
@@ -244,7 +244,7 @@ for col in cat_cols:
         normalize='index'
     ).round(2)
 
-    # Churn difference calculate karo
+    # Calculate churn difference
     ct['Diff'] = (ct['Yes'] - ct['Yes'].mean()).abs()
     print(f"\n  {col}:")
     print(ct.sort_values('Yes', ascending=False))
@@ -292,7 +292,7 @@ print(f"    Columns  : {df.columns.tolist()}")
 print("    Feature Selection Done!")
 
 # ============================================================
-# STEP 10: TRAIN/TEST SPLIT - PEHLA!
+# STEP 10: TRAIN/TEST SPLIT FIRST!
 # ============================================================
 
 y = df['Churn'].map({'No': 0, 'Yes': 1})
@@ -308,7 +308,7 @@ x_train, x_test, y_train, y_test = train_test_split(
 )
 
 # ============================================================
-# STEP 11: ENCODING - SPLIT PACHHI!
+# STEP 11: ENCODING AFTER SPLIT!
 # ============================================================
 
 # Binary - LabelEncoder
@@ -322,11 +322,11 @@ binary_cols = [
 encoders = {}
 for col in binary_cols:
     le = LabelEncoder()
-    # Fit SIRF train par!
+    # Fit only on train data
     x_train[col] = le.fit_transform(
         x_train[col].astype(str)
     )
-    # Transform SIRF test par!
+    # Transform only on test data
     x_test[col] = le.transform(
         x_test[col].astype(str)
     )
@@ -353,7 +353,7 @@ x_test = pd.get_dummies(
     dtype=int
 )
 
-# Column alignment - test maa missing cols fix
+# Column alignment -  Fix missing columns in test data
 x_test = x_test.reindex(
     columns=x_train.columns,
     fill_value=0
