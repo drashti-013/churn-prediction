@@ -10,7 +10,7 @@ leave. This system predicts churn early so
 companies can take action.
 
 ## Live Demo
-[Click here](your-streamlit-link)
+https://telco-customer-churn-ai.streamlit.app/
 
 ## Tech Stack
 - Python 3.13
